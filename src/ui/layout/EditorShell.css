@@ -1,0 +1,192 @@
+.editor-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  overflow: hidden;
+}
+
+.editor-workspace {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr) var(--inspector-width);
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.editor-canvas-area {
+  position: relative;
+  background: var(--canvas-bg);
+  overflow: hidden;
+  min-width: 0;
+}
+
+/* Top toolbar */
+.editor-topbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: var(--toolbar-height);
+  padding: 0 var(--space-4);
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+  z-index: var(--z-toolbar);
+  flex-shrink: 0;
+}
+
+.editor-topbar__brand {
+  font-weight: 800;
+  font-size: var(--font-size-base);
+  color: var(--color-accent);
+  letter-spacing: -0.04em;
+  margin-right: var(--space-4);
+}
+
+.editor-topbar__group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.editor-topbar__sep {
+  width: 1px;
+  height: 24px;
+  background: var(--color-border);
+  margin: 0 var(--space-2);
+}
+
+.editor-topbar__spacer {
+  flex: 1;
+}
+
+/* Sidebar */
+.editor-sidebar {
+  background: var(--color-surface);
+  border-right: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.editor-sidebar__tabs {
+  display: flex;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.editor-sidebar__tab {
+  flex: 1;
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.editor-sidebar__tab:hover {
+  color: var(--color-text);
+}
+
+.editor-sidebar__tab--active {
+  color: var(--color-accent);
+  border-bottom-color: var(--color-accent);
+}
+
+.editor-sidebar__content {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-3);
+}
+
+/* Inspector */
+.editor-inspector {
+  background: var(--color-surface);
+  border-left: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  padding: var(--space-4);
+}
+
+.editor-inspector__empty {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  text-align: center;
+  margin-top: var(--space-8);
+}
+
+/* Toolbar buttons */
+.tb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  height: 32px;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  background: none;
+  border: 1px solid transparent;
+  color: var(--color-text);
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s, border-color 0.12s;
+}
+
+.tb-btn:hover {
+  background: var(--color-accent-bg);
+  color: var(--color-accent);
+  border-color: var(--color-border);
+}
+
+.tb-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.tb-zoom-display {
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  min-width: 44px;
+  text-align: center;
+  color: var(--color-text-secondary);
+}
+
+/* Gizmo layer */
+.gizmo-layer {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: var(--z-gizmo);
+  overflow: visible;
+}
+
+.gizmo-handle {
+  pointer-events: all;
+  fill: var(--color-accent);
+  stroke: white;
+  stroke-width: 2;
+  r: 5;
+  cursor: default;
+  transition: r 0.1s, fill 0.1s;
+}
+
+.gizmo-handle:hover,
+.gizmo-handle:focus {
+  r: 7;
+  fill: var(--accent-700, #3730a3);
+  outline: none;
+}
+
+.gizmo-handle.resize-handle { cursor: se-resize; }
+.gizmo-handle.rotate-handle { cursor: grab; fill: white; stroke: var(--color-accent); }
+.gizmo-handle.port-handle    { fill: #22c55e; cursor: crosshair; }
