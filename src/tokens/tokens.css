@@ -1,0 +1,97 @@
+:root {
+  /* Neutral palette */
+  --neutral-50: #f8faff;
+  --neutral-100: #eef3ff;
+  --neutral-200: #dde6ff;
+  --neutral-300: #b8c8f0;
+  --neutral-400: #8899cc;
+  --neutral-500: #5166ad;
+  --neutral-600: #3a4d8a;
+  --neutral-700: #2a3866;
+  --neutral-800: #1a2444;
+  --neutral-900: #0d1222;
+
+  /* Accent palette */
+  --accent-100: #eef2ff;
+  --accent-200: #c7d2fe;
+  --accent-300: #a5b4fc;
+  --accent-400: #818cf8;
+  --accent-500: #5b8cff;
+  --accent-600: #4040e8;
+  --accent-700: #3730a3;
+
+  /* Semantic colors */
+  --color-bg: var(--neutral-50);
+  --color-surface: #ffffff;
+  --color-surface-raised: #ffffff;
+  --color-border: var(--neutral-200);
+  --color-text: var(--neutral-800);
+  --color-text-secondary: var(--neutral-500);
+  --color-accent: var(--accent-500);
+  --color-accent-bg: var(--accent-100);
+  --color-danger: #ef4444;
+  --color-success: #22c55e;
+
+  /* Canvas */
+  --canvas-bg: var(--neutral-100);
+  --canvas-grid: rgba(99, 115, 165, 0.18);
+  --canvas-grid-size: 28px;
+
+  /* Typography */
+  --font-sans: Inter, 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-size-xs: 0.72rem;
+  --font-size-sm: 0.85rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.2rem;
+  --font-size-xl: 1.5rem;
+
+  /* Spacing (8px grid) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Border radius */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 6px rgba(26, 36, 81, 0.08);
+  --shadow-md: 0 8px 24px rgba(26, 36, 81, 0.12);
+  --shadow-lg: 0 16px 48px rgba(26, 36, 81, 0.16);
+
+  /* Z-index register */
+  --z-canvas: 1;
+  --z-gizmo: 100;
+  --z-palette: 200;
+  --z-toolbar: 300;
+  --z-modal: 400;
+  --z-tooltip: 500;
+
+  /* Layout */
+  --sidebar-width: 260px;
+  --inspector-width: 280px;
+  --toolbar-height: 52px;
+
+  /* Gizmos */
+  --gizmo-size: 10px;
+  --gizmo-color: var(--color-accent);
+}
+
+[data-theme="dark"] {
+  --color-bg: #0f1117;
+  --color-surface: #1a1f2e;
+  --color-surface-raised: #252b3b;
+  --color-border: #2e3448;
+  --color-text: #e2e8f0;
+  --color-text-secondary: #94a3b8;
+  --canvas-bg: #0f1117;
+  --canvas-grid: rgba(148, 163, 184, 0.12);
+}
