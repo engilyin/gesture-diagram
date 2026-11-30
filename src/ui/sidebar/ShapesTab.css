@@ -1,0 +1,106 @@
+.shapes-tab {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+.shapes-tab__search {
+  padding: var(--space-2, 8px) var(--space-3, 12px);
+  border-bottom: 1px solid var(--color-border, #dde6ff);
+}
+
+.shapes-tab__search-input {
+  width: 100%;
+  padding: var(--space-2, 8px) var(--space-3, 12px);
+  border: 1px solid var(--color-border, #dde6ff);
+  border-radius: var(--radius-sm, 6px);
+  background: var(--color-bg, #f8faff);
+  color: var(--color-text, #1a2444);
+  font: var(--font-size-sm, 0.85rem) var(--font-sans, Inter, sans-serif);
+  outline: none;
+}
+
+.shapes-tab__search-input:focus {
+  border-color: var(--color-accent, #5b8cff);
+}
+
+.shapes-tab__group {
+  border-bottom: 1px solid var(--color-border, #dde6ff);
+}
+
+.shapes-tab__category-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2, 8px);
+  width: 100%;
+  padding: var(--space-2, 8px) var(--space-3, 12px);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--color-text-secondary, #5166ad);
+  font-size: var(--font-size-xs, 0.72rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.shapes-tab__count {
+  margin-left: auto;
+  background: var(--color-accent-bg, #eef2ff);
+  color: var(--color-accent, #5b8cff);
+  border-radius: var(--radius-full, 9999px);
+  padding: 1px 6px;
+  font-size: 11px;
+}
+
+.shapes-tab__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-1, 4px);
+  padding: var(--space-2, 8px) var(--space-3, 12px) var(--space-3, 12px);
+}
+
+.shape-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: var(--space-2, 8px) var(--space-1, 4px);
+  border-radius: var(--radius-sm, 6px);
+  cursor: grab;
+  transition: background 0.12s;
+  border: 1px solid transparent;
+}
+
+.shape-item:hover,
+.shape-item:focus-visible {
+  background: var(--color-accent-bg, #eef2ff);
+  border-color: var(--color-accent, #5b8cff);
+  outline: none;
+}
+
+.shape-item:active {
+  cursor: grabbing;
+}
+
+.shape-item__preview {
+  display: block;
+}
+
+.shape-item__label {
+  font-size: 10px;
+  color: var(--color-text-secondary, #5166ad);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 60px;
+}
+
+.shapes-tab__empty {
+  padding: var(--space-6, 24px) var(--space-4, 16px);
+  text-align: center;
+  color: var(--color-text-secondary, #5166ad);
+  font-size: var(--font-size-sm, 0.85rem);
+}
