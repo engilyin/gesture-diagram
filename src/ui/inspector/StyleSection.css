@@ -1,0 +1,107 @@
+.style-section {
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--color-border, #dde6ff);
+}
+
+.style-section__heading {
+  font-size: var(--font-size-xs, 0.72rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary, #5166ad);
+  margin: 0 0 var(--space-3);
+}
+
+.style-section__presets {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-1, 4px);
+  margin-bottom: var(--space-3);
+}
+
+.style-preset-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm, 6px);
+  background: var(--color-surface, #fff);
+  border: 1px solid var(--color-border, #dde6ff);
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--color-text-secondary, #5166ad);
+  transition: background 0.12s, border-color 0.12s;
+}
+
+.style-preset-btn:hover {
+  background: var(--color-accent-bg, #eef2ff);
+  border-color: var(--color-accent, #5b8cff);
+}
+
+.style-section__group {
+  margin-bottom: var(--space-3);
+}
+
+.style-section__label {
+  display: block;
+  font-size: var(--font-size-xs, 0.72rem);
+  font-weight: 600;
+  color: var(--color-text-secondary, #5166ad);
+  margin-bottom: var(--space-1);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.swatch-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.swatch {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  border: 1px solid rgba(0,0,0,0.08);
+  cursor: pointer;
+  transition: transform 0.1s;
+  padding: 0;
+}
+
+.swatch:hover { transform: scale(1.2); }
+
+.swatch--active {
+  outline: 2px solid var(--color-accent, #5b8cff);
+  outline-offset: 2px;
+}
+
+.style-section__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.style-section__select {
+  font: inherit;
+  font-size: var(--font-size-xs, 0.72rem);
+  padding: 2px 6px;
+  border-radius: var(--radius-sm, 6px);
+  border: 1px solid var(--color-border, #dde6ff);
+  background: var(--color-surface, #fff);
+  color: var(--color-text, #1a2444);
+}
+
+.style-section__slider {
+  flex: 1;
+  accent-color: var(--color-accent, #5b8cff);
+}
+
+.style-section__value {
+  font-size: var(--font-size-xs, 0.72rem);
+  font-weight: 600;
+  color: var(--color-text-secondary, #5166ad);
+  min-width: 36px;
+  text-align: right;
+}
