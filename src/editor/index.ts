@@ -1,6 +1,7 @@
 export type {
   DiagramDocument,
   DiagramElement,
+  DiagramLayer,
   DiagramProfile,
   GestureStroke,
   Point,
@@ -17,7 +18,15 @@ export type {
   DocumentChangeDispatcher,
   DocumentChangeSubscriber,
 } from "./document";
-export { createRectangle, createLine } from "./shapes";
+export {
+  createContainer,
+  createDiamond,
+  createEllipse,
+  createLine,
+  createRectangle,
+  createText,
+  createTriangle,
+} from "./shapes";
 export { recognizeStroke } from "./recognition";
 export {
   CURRENT_SCHEMA_VERSION,
@@ -45,9 +54,22 @@ export {
   type ConnectorInvariantResult,
 } from "./connectorGraph";
 export {
+  applyOp,
+  applyOps,
+  createInverseOps,
+  createOpsFromElementDiff,
+  type DiagramOp,
+} from "./ops";
+export {
+  autoSizeContainers,
+  collectOwnedDescendantIds,
+  CONTAINER_PADDING,
   getGroupedSelectionIds,
   groupElements,
+  isContainerElement,
   moveGroupedElements,
+  reconcileContainerOwnership,
+  releaseChildrenFromParents,
   ungroupElements,
 } from "./grouping";
 export {
@@ -58,16 +80,31 @@ export {
 export { importDrawIo } from "./import/drawio";
 export { importMermaid } from "./import/mermaid";
 export {
+  builtInLibraryShapes,
+  findLibraryShapeById,
+  getBuiltInLibraryCategories,
+} from "./library";
+export {
   collectExportFidelity,
   type ExportFidelityReport,
 } from "./export/fidelity";
 export { exportSvg } from "./export/svg";
 export { exportPng } from "./export/png";
+export { exportPdf, resolvePdfExportDimensions } from "./export/pdf";
+export { exportDrawIo } from "./export/drawio";
+export {
+  exportPngHeadless,
+  exportSvgHeadless,
+  type HeadlessPngExportOptions,
+  type HeadlessPngRenderer,
+  type HeadlessSvgExportResult,
+} from "./export/headless";
 export {
   getDefaultProfile,
   getProfile,
   listProfiles,
 } from "./profiles/registry";
+export { runPanZoomBenchmark, type PanZoomBenchmarkResult } from "./performance";
 export type {
   CollaborationAdapter,
   CollaborationAdapterError,

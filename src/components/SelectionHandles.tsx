@@ -9,6 +9,11 @@ interface SelectionHandlesProps {
     handle: ResizeHandle,
     event: React.PointerEvent<HTMLButtonElement>,
   ) => void;
+  onRotateStart?: (
+    handle: ResizeHandle,
+    event: React.PointerEvent<HTMLButtonElement>,
+  ) => void;
+  isRotating?: boolean;
 }
 
 const handleDescriptors: Array<{
@@ -16,14 +21,14 @@ const handleDescriptors: Array<{
   label: string;
   style: React.CSSProperties;
 }> = [
-  { handle: "nw", label: "Resize north-west", style: { left: -6, top: -6 } },
-  { handle: "ne", label: "Resize north-east", style: { right: -6, top: -6 } },
+  { handle: "nw", label: "Resize north-west", style: { left: -8, top: -8 } },
+  { handle: "ne", label: "Resize north-east", style: { right: -8, top: -8 } },
   {
     handle: "se",
     label: "Resize south-east",
-    style: { right: -6, bottom: -6 },
+    style: { right: -8, bottom: -8 },
   },
-  { handle: "sw", label: "Resize south-west", style: { left: -6, bottom: -6 } },
+  { handle: "sw", label: "Resize south-west", style: { left: -8, bottom: -8 } },
 ];
 
 export function SelectionHandles({
@@ -32,6 +37,8 @@ export function SelectionHandles({
   width,
   height,
   onResizeStart,
+  onRotateStart,
+  isRotating = false,
 }: SelectionHandlesProps) {
   return (
     <div
@@ -50,10 +57,32 @@ export function SelectionHandles({
           type="button"
           className="selection-handle"
           aria-label={label}
-          style={style}
+          style={{
+            ...style,
+            cursor:
+              handle === "nw" || handle === "se" ? "nwse-resize" : "nesw-resize",
+          }}
           onPointerDown={(event) => onResizeStart(handle, event)}
         />
       ))}
+      {onRotateStart &&
+        handleDescriptors.map(({ handle, style }) => (
+          <button
+            key={`rotate-${handle}`}
+            type="button"
+            className="rotation-handle"
+            aria-label={`Rotate near ${handle}`}
+            style={{
+              ...style,
+              left: style.left != null ? Number(style.left) - 24 : style.left,
+              right: style.right != null ? Number(style.right) - 24 : style.right,
+              top: style.top != null ? Number(style.top) - 24 : style.top,
+              bottom: style.bottom != null ? Number(style.bottom) - 24 : style.bottom,
+              cursor: isRotating ? "grabbing" : "grab",
+            }}
+            onPointerDown={(event) => onRotateStart(handle, event)}
+          />
+        ))}
     </div>
   );
 }

@@ -15,6 +15,18 @@ export function loadDocument(input: DiagramDocument): DiagramDocument {
   return {
     version: input.version,
     elements: [...input.elements],
+    settings: input.settings
+      ? {
+          ...input.settings,
+          canvas: input.settings.canvas ? { ...input.settings.canvas } : undefined,
+          layers: input.settings.layers
+            ? input.settings.layers.map((layer) => ({ ...layer }))
+            : undefined,
+          styleTokens: input.settings.styleTokens
+            ? input.settings.styleTokens.map((token) => ({ ...token }))
+            : undefined,
+        }
+      : undefined,
     metadata: input.metadata ? { ...input.metadata } : undefined,
   };
 }
@@ -23,6 +35,20 @@ export function saveDocument(document: DiagramDocument): DiagramDocument {
   return {
     version: document.version,
     elements: [...document.elements],
+    settings: document.settings
+      ? {
+          ...document.settings,
+          canvas: document.settings.canvas
+            ? { ...document.settings.canvas }
+            : undefined,
+          layers: document.settings.layers
+            ? document.settings.layers.map((layer) => ({ ...layer }))
+            : undefined,
+          styleTokens: document.settings.styleTokens
+            ? document.settings.styleTokens.map((token) => ({ ...token }))
+            : undefined,
+        }
+      : undefined,
     metadata: document.metadata ? { ...document.metadata } : undefined,
   };
 }
@@ -30,10 +56,23 @@ export function saveDocument(document: DiagramDocument): DiagramDocument {
 export function createDocumentFromElements(
   elements: DiagramElement[],
   version = "0.1.0",
+  settings?: DiagramDocument["settings"],
 ): DiagramDocument {
   return {
     version,
     elements: [...elements],
+    settings: settings
+      ? {
+          ...settings,
+          canvas: settings.canvas ? { ...settings.canvas } : undefined,
+          layers: settings.layers
+            ? settings.layers.map((layer) => ({ ...layer }))
+            : undefined,
+          styleTokens: settings.styleTokens
+            ? settings.styleTokens.map((token) => ({ ...token }))
+            : undefined,
+        }
+      : undefined,
   };
 }
 

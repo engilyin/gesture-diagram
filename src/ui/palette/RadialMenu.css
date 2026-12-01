@@ -1,0 +1,84 @@
+.radial-menu {
+  position: fixed;
+  transform: translate(-50%, -50%);
+  z-index: var(--z-palette, 200);
+  pointer-events: auto;
+}
+
+.radial-menu__center {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--color-accent, #5b8cff);
+  opacity: 0.6;
+}
+
+.pie-segment {
+  position: absolute;
+  top: 50%; left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 56px;
+  height: 56px;
+  margin-left: -28px;
+  margin-top: -28px;
+  border-radius: var(--radius-md, 12px);
+  background: var(--color-surface-raised, #fff);
+  border: 1px solid var(--color-border, #dde6ff);
+  box-shadow: var(--shadow-md, 0 8px 24px rgba(26,36,81,0.12));
+  cursor: pointer;
+  transition: background 0.15s, transform 0.15s, box-shadow 0.15s;
+  animation: segment-enter 160ms ease-out both;
+  color: var(--color-text, #1a2444);
+  font: inherit;
+}
+
+.pie-segment:hover,
+.pie-segment:focus-visible {
+  background: var(--color-accent-bg, #eef2ff);
+  border-color: var(--color-accent, #5b8cff);
+  outline: none;
+  box-shadow: var(--shadow-lg, 0 16px 48px rgba(26,36,81,0.16));
+}
+
+.pie-segment--secondary {
+  width: 44px;
+  height: 44px;
+  margin-left: -22px;
+  margin-top: -22px;
+  opacity: 0.75;
+}
+
+.pie-segment--disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.pie-segment__icon {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.pie-segment__label {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--color-text-secondary, #5166ad);
+  text-align: center;
+  white-space: nowrap;
+}
+
+@keyframes segment-enter {
+  from { opacity: 0; transform: v-bind(transform) scale(0.4); }
+  to   { opacity: 1; }
+}
+
+/* Adjust: animation applies the CSS transform, not v-bind (React sets it via style prop) */
+@keyframes segment-enter {
+  from { opacity: 0; scale: 0.4; }
+  to   { opacity: 1; scale: 1; }
+}
